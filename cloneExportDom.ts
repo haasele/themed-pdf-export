@@ -33,7 +33,6 @@ export async function cloneActiveNoteDom(view: MarkdownView): Promise<HTMLElemen
 
 		const cloned = liveSource.cloneNode(true) as HTMLElement;
 		freezeCodeColors(liveSource, cloned);
-		freezeTableColors(liveSource, cloned);
 
 		const wrapper = document.createElement("div");
 		wrapper.classList.add("theme-pdf-cloned-content", "theme-pdf-colors-frozen");
@@ -137,18 +136,6 @@ function freezeCodeColors(liveRoot: HTMLElement, cloneRoot: HTMLElement): void {
 	for (let i = 0; i < count; i++) {
 		freezeSubtreeStyles(liveBlocks[i], cloneBlocks[i]);
 		freezePseudoDecorations(liveBlocks[i], cloneBlocks[i]);
-	}
-}
-
-/** Keep table backgrounds and text colors when print rules replace theme variables. */
-function freezeTableColors(liveRoot: HTMLElement, cloneRoot: HTMLElement): void {
-	const tableSelector = "table, thead, tbody, tfoot, tr, th, td, caption, colgroup, col";
-	const liveTables = Array.from(liveRoot.querySelectorAll<HTMLElement>(tableSelector));
-	const cloneTables = Array.from(cloneRoot.querySelectorAll<HTMLElement>(tableSelector));
-
-	const count = Math.min(liveTables.length, cloneTables.length);
-	for (let i = 0; i < count; i++) {
-		freezeSubtreeStyles(liveTables[i], cloneTables[i]);
 	}
 }
 
