@@ -153,10 +153,20 @@
 		max-width: 100% !important;
 	}
 
+	/* Some themes (e.g. Ultra Lobster) set break-inside: avoid on tables, which pushes whole tables to the next page and leaves big gaps. */
+	#theme-pdf-overlay table,
+	#theme-pdf-overlay .el-table,
+	#theme-pdf-overlay .table-wrapper {
+		break-inside: auto !important;
+		page-break-inside: auto !important;
+	}
+
 	/* Wide tables: keep within the page and wrap long cell content (inline code is often nowrap in themes). */
 	#theme-pdf-overlay table {
 		width: 100% !important;
 		max-width: 100% !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
 		table-layout: auto !important;
 	}
 
