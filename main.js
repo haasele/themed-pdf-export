@@ -47,6 +47,7 @@ async function cloneActiveNoteDom(view) {
       return null;
     const cloned = liveSource.cloneNode(true);
     freezeCodeColors(liveSource, cloned);
+    freezeTableColors(liveSource, cloned);
     const wrapper = document.createElement("div");
     wrapper.classList.add("theme-pdf-cloned-content", "theme-pdf-colors-frozen");
     if (view.getMode() === "source") {
@@ -124,6 +125,15 @@ function freezeCodeColors(liveRoot, cloneRoot) {
   for (let i = 0; i < count; i++) {
     freezeSubtreeStyles(liveBlocks[i], cloneBlocks[i]);
     freezePseudoDecorations(liveBlocks[i], cloneBlocks[i]);
+  }
+}
+function freezeTableColors(liveRoot, cloneRoot) {
+  const tableSelector = "table, thead, tbody, tfoot, tr, th, td, caption, colgroup, col";
+  const liveTables = Array.from(liveRoot.querySelectorAll(tableSelector));
+  const cloneTables = Array.from(cloneRoot.querySelectorAll(tableSelector));
+  const count = Math.min(liveTables.length, cloneTables.length);
+  for (let i = 0; i < count; i++) {
+    freezeSubtreeStyles(liveTables[i], cloneTables[i]);
   }
 }
 function collectColorFreezeRoots(root) {
