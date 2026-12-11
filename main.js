@@ -83,14 +83,17 @@ var ThemedPdfExport = class extends import_obsidian.Plugin {
       }
       document.body.appendChild(overlay);
       const marginSpec = this.settings.margins.trim();
-      const overlayPadding = /\s/.test(marginSpec) ? marginSpec : `calc(${marginSpec} * 1.4) ${marginSpec}`;
+      const overlayPadding = marginSpec;
       overlay.setCssProps({ "--theme-pdf-overlay-padding": overlayPadding });
+      const bg = getComputedStyle(overlay).backgroundColor;
+      document.documentElement.style.setProperty("--theme-pdf-bg", bg);
       await sleep(100);
       new import_obsidian.Notice('Choose "Save as PDF" in the print dialog.');
       window.print();
       document.body.removeChild(overlay);
       overlay = void 0;
     } finally {
+      document.documentElement.style.removeProperty("--theme-pdf-bg");
       if (overlay == null ? void 0 : overlay.isConnected) {
         overlay.remove();
       }

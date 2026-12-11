@@ -97,10 +97,12 @@ export default class ThemedPdfExport extends Plugin {
 			document.body.appendChild(overlay);
 
 			const marginSpec = this.settings.margins.trim();
-			const overlayPadding = /\s/.test(marginSpec)
-				? marginSpec
-				: `calc(${marginSpec} * 1.4) ${marginSpec}`;
+			const overlayPadding = marginSpec;
 			overlay.setCssProps({ "--theme-pdf-overlay-padding": overlayPadding });
+
+			// Resolve the theme background to a literal color so html/body (outside body's variable scope) paint it on the whole sheet.
+			const bg = getComputedStyle(overlay).backgroundColor;
+			document.documentElement.style.setProperty("--theme-pdf-bg", bg);
 
 			await sleep(100);
 			new Notice('Choose "Save as PDF" in the print dialog.');
@@ -109,6 +111,7 @@ export default class ThemedPdfExport extends Plugin {
 			document.body.removeChild(overlay);
 			overlay = undefined;
 		} finally {
+			document.documentElement.style.removeProperty("--theme-pdf-bg");
 			if (overlay?.isConnected) {
 				overlay.remove();
 			}
