@@ -104,19 +104,17 @@
 		print-color-adjust: exact !important;
 	}
 
-	/* Pseudo-element borders are replaced with frozen .theme-pdf-pseudo-freeze spans */
-	#theme-pdf-overlay.theme-pdf-colors-frozen .code-block::before,
-	#theme-pdf-overlay.theme-pdf-colors-frozen .code-block::after,
-	#theme-pdf-overlay.theme-pdf-colors-frozen pre::before,
-	#theme-pdf-overlay.theme-pdf-colors-frozen pre::after,
-	#theme-pdf-overlay.theme-pdf-colors-frozen .cm-embed-block::before,
-	#theme-pdf-overlay.theme-pdf-colors-frozen .cm-embed-block::after {
-		content: none !important;
-		display: none !important;
-	}
-
-	#theme-pdf-overlay.theme-pdf-colors-frozen .theme-pdf-pseudo-freeze {
-		pointer-events: none !important;
+	#theme-pdf-overlay.theme-pdf-no-code-glow .code-block::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .code-block::after,
+	#theme-pdf-overlay.theme-pdf-no-code-glow pre::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow pre::after,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .cm-embed-block::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .cm-embed-block::after {
+		background-color: transparent !important;
+		border-color: transparent !important;
+		box-shadow: none !important;
+		outline-color: transparent !important;
+		filter: none !important;
 	}
 
 	#theme-pdf-overlay img,

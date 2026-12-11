@@ -9,7 +9,6 @@ import {
 	MarkdownRenderer,
 	MarkdownView,
 } from "obsidian";
-import { cloneActiveNoteDom } from "./cloneExportDom";
 
 type PageOrientation = "portrait" | "landscape";
 
@@ -32,7 +31,6 @@ const DEFAULT_SETTINGS: ThemePdfSettings = {
 type ExportBuildResult = {
 	root: HTMLElement;
 	cleanup?: () => void;
-	usedFallbackRender: boolean;
 };
 
 export default class ThemedPdfExport extends Plugin {
@@ -73,15 +71,8 @@ export default class ThemedPdfExport extends Plugin {
 		let buildCleanup: (() => void) | undefined;
 
 		try {
-			const { root, cleanup, usedFallbackRender } = await this.buildExportRoot(file);
+			const { root, cleanup } = await this.buildExportRoot(file);
 			buildCleanup = cleanup;
-
-			if (usedFallbackRender) {
-				new Notice(
-					"Exported with re-rendered code blocks (open this note to match on-screen colors).",
-					5000,
-				);
-			}
 
 			if (this.settings.includeTitle) {
 				const title = resolveExportTitle(this.app, file);
@@ -93,11 +84,8 @@ export default class ThemedPdfExport extends Plugin {
 			overlay.id = "theme-pdf-overlay";
 			const themeClass = document.body.classList.contains("theme-dark") ? "theme-dark" : "theme-light";
 			overlay.classList.add("markdown-preview-view", "markdown-rendered", themeClass);
-			if (root.classList.contains("is-live-preview")) {
-				overlay.classList.add("is-live-preview", "mod-cm6");
-			}
-			if (root.classList.contains("theme-pdf-colors-frozen")) {
-				overlay.classList.add("theme-pdf-colors-frozen");
+			if (!this.settings.accentCodeBlocks) {
+				overlay.classList.add("theme-pdf-no-code-glow");
 			}
 			for (const c of printPageClassNames(this.settings.pageSize, this.settings.orientation)) {
 				overlay.classList.add(c);
@@ -129,16 +117,6 @@ export default class ThemedPdfExport extends Plugin {
 	}
 
 	async buildExportRoot(file: TFile): Promise<ExportBuildResult> {
-		if (!this.settings.accentCodeBlocks) {
-			const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-			if (view?.file === file) {
-				const cloned = await cloneActiveNoteDom(view);
-				if (cloned) {
-					return { root: cloned, usedFallbackRender: false };
-				}
-			}
-		}
-
 		return this.renderExportRoot(file);
 	}
 
@@ -156,7 +134,6 @@ export default class ThemedPdfExport extends Plugin {
 
 		return {
 			root: tmp,
-			usedFallbackRender: !this.settings.accentCodeBlocks,
 			cleanup: () => {
 				renderOwner.unload();
 				if (tmp.isConnected) {
@@ -230,7 +207,7 @@ class ThemePdfSettingTab extends PluginSettingTab {
 		new Setting(containerEl)
 			.setName("Accent-colored code blocks")
 			.setDesc(
-				"When enabled, code blocks are re-rendered and may pick up your accent color. When disabled (default), export matches the note as shown.",
+				"When enabled, code blocks may show the theme's accent-colored glow. When disabled (default), the glow is suppressed.",
 			)
 			.addToggle((t) =>
 				t.setValue(this.plugin.settings.accentCodeBlocks).onChange((v) => {
