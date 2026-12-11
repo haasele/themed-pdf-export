@@ -131,7 +131,7 @@ export default class ThemedPdfExport extends Plugin {
 	async buildExportRoot(file: TFile): Promise<ExportBuildResult> {
 		if (!this.settings.accentCodeBlocks) {
 			const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-			if (view?.file === file) {
+			if (view?.file === file && view.getMode() === "preview") {
 				const cloned = await cloneActiveNoteDom(view);
 				if (cloned) {
 					return { root: cloned, usedFallbackRender: false };
@@ -230,7 +230,7 @@ class ThemePdfSettingTab extends PluginSettingTab {
 		new Setting(containerEl)
 			.setName("Accent-colored code blocks")
 			.setDesc(
-				"When enabled, code blocks are re-rendered and may pick up your accent color. When disabled (default), export matches the note as shown.",
+				"When enabled, the note is re-rendered and code blocks may pick up your accent color. When disabled (default), export matches the reading view when available.",
 			)
 			.addToggle((t) =>
 				t.setValue(this.plugin.settings.accentCodeBlocks).onChange((v) => {

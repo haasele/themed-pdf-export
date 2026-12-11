@@ -388,7 +388,7 @@ var ThemedPdfExport = class extends import_obsidian.Plugin {
   async buildExportRoot(file) {
     if (!this.settings.accentCodeBlocks) {
       const view = this.app.workspace.getActiveViewOfType(import_obsidian.MarkdownView);
-      if ((view == null ? void 0 : view.file) === file) {
+      if ((view == null ? void 0 : view.file) === file && view.getMode() === "preview") {
         const cloned = await cloneActiveNoteDom(view);
         if (cloned) {
           return { root: cloned, usedFallbackRender: false };
@@ -452,7 +452,7 @@ var ThemePdfSettingTab = class extends import_obsidian.PluginSettingTab {
       })
     );
     new import_obsidian.Setting(containerEl).setName("Accent-colored code blocks").setDesc(
-      "When enabled, code blocks are re-rendered and may pick up your accent color. When disabled (default), export matches the note as shown."
+      "When enabled, the note is re-rendered and code blocks may pick up your accent color. When disabled (default), export matches the reading view when available."
     ).addToggle(
       (t) => t.setValue(this.plugin.settings.accentCodeBlocks).onChange((v) => {
         this.plugin.settings.accentCodeBlocks = v;
