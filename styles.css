@@ -104,21 +104,17 @@
 		print-color-adjust: exact !important;
 	}
 
-	#theme-pdf-overlay.theme-pdf-no-code-accent .code-block,
-	#theme-pdf-overlay.theme-pdf-no-code-accent pre,
-	#theme-pdf-overlay.theme-pdf-no-code-accent .cm-embed-block,
-	#theme-pdf-overlay.theme-pdf-no-code-accent [class*="block-language-"] {
-		background-color: var(--background-secondary) !important;
-	}
-
-	#theme-pdf-overlay.theme-pdf-no-code-accent .code-block::before,
-	#theme-pdf-overlay.theme-pdf-no-code-accent .code-block::after,
-	#theme-pdf-overlay.theme-pdf-no-code-accent pre::before,
-	#theme-pdf-overlay.theme-pdf-no-code-accent pre::after,
-	#theme-pdf-overlay.theme-pdf-no-code-accent .cm-embed-block::before,
-	#theme-pdf-overlay.theme-pdf-no-code-accent .cm-embed-block::after {
+	#theme-pdf-overlay.theme-pdf-no-code-glow .code-block::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .code-block::after,
+	#theme-pdf-overlay.theme-pdf-no-code-glow pre::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow pre::after,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .cm-embed-block::before,
+	#theme-pdf-overlay.theme-pdf-no-code-glow .cm-embed-block::after {
 		background-color: transparent !important;
-		border-color: var(--background-modifier-border) !important;
+		border-color: transparent !important;
+		box-shadow: none !important;
+		outline-color: transparent !important;
+		filter: none !important;
 	}
 
 	#theme-pdf-overlay img,

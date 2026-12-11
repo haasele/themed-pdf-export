@@ -73,7 +73,7 @@ var ThemedPdfExport = class extends import_obsidian.Plugin {
       const themeClass = document.body.classList.contains("theme-dark") ? "theme-dark" : "theme-light";
       overlay.classList.add("markdown-preview-view", "markdown-rendered", themeClass);
       if (!this.settings.accentCodeBlocks) {
-        overlay.classList.add("theme-pdf-no-code-accent");
+        overlay.classList.add("theme-pdf-no-code-glow");
       }
       for (const c of printPageClassNames(this.settings.pageSize, this.settings.orientation)) {
         overlay.classList.add(c);
@@ -154,7 +154,7 @@ var ThemePdfSettingTab = class extends import_obsidian.PluginSettingTab {
       })
     );
     new import_obsidian.Setting(containerEl).setName("Accent-colored code blocks").setDesc(
-      "When enabled, code blocks may use your accent color. When disabled (default), code blocks use the standard secondary background."
+      "When enabled, code blocks may show the theme's accent-colored glow. When disabled (default), the glow is suppressed."
     ).addToggle(
       (t) => t.setValue(this.plugin.settings.accentCodeBlocks).onChange((v) => {
         this.plugin.settings.accentCodeBlocks = v;
