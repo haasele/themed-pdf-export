@@ -124,4 +124,22 @@
 	#theme-pdf-overlay svg {
 		max-width: 100% !important;
 	}
+
+	/* Print engines can replace theme variables with browser defaults for tables. */
+	#theme-pdf-overlay table {
+		background-color: var(--background-primary) !important;
+		color: var(--table-text-color, var(--text-normal)) !important;
+	}
+
+	#theme-pdf-overlay th {
+		background-color: var(--table-header-background, var(--background-secondary)) !important;
+		color: var(--table-header-color, var(--text-normal)) !important;
+		border-color: var(--table-header-border-color, var(--table-border-color, var(--background-modifier-border))) !important;
+	}
+
+	#theme-pdf-overlay td {
+		background-color: var(--background-primary) !important;
+		color: var(--table-text-color, var(--text-normal)) !important;
+		border-color: var(--table-border-color, var(--background-modifier-border)) !important;
+	}
 }
